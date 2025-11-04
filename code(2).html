@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Sorteo Lengüetazo x Debí Tirar Más Fotos</title>
+<style>
+  body {
+    margin: 0;
+    background-color: #1d3aa0; /* Azul vibrante */
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 100vh;
+    padding: 40px 20px;
+    font-family: 'Arial Black', Arial, sans-serif;
+  }
+
+  .container {
+    background-color: #f9516d; /* Rosa vibrante */
+    width: 100%;
+    max-width: 480px;
+    border-radius: 20px;
+    padding: 30px 20px 40px 20px;
+    box-shadow: 0 0 30px 5px #f9516daa;
+    text-align: center;
+    color: #fff;
+  }
+
+  h1, h2, h3, p {
+    margin: 8px 0;
+  }
+
+  /* Títulos */
+  .title-sorteo {
+    font-size: 3.5rem;
+    color: #fbbd04;
+    text-shadow: 3px 3px 0 #9e7e00;
+  }
+
+  .title-lenguetazo {
+    font-size: 4rem;
+    font-weight: 900;
+    color: transparent;
+    -webkit-text-stroke: 3px #38b3c4;
+    text-stroke: 3px #38b3c4;
+  }
+
+  .title-debi {
+    font-size: 2rem;
+    font-weight: 700;
+    color: #fbbd04;
+    text-shadow: 2px 2px 0 #c49e00;
+    letter-spacing: 1.5px;
+  }
+
+  .world-tour {
+    font-family: cursive, 'Comic Sans MS', cursive;
+    color: #d63a47;
+    font-size: 1.6rem;
+    margin-bottom: 30px;
+    text-shadow: 1px 1px 1px #7e1b22;
+  }
+
+  /* Imágenes stretch vertical */
+  .images {
+    margin: 0 auto 40px auto;
+    max-width: 420px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+  .images img {
+    width: 100%;
+    border-radius: 12px;
+    box-shadow: 0 0 12px 4px #fbbd04cc;
+  }
+
+  .participa {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: #fbbd04;
+    text-shadow: 2px 2px 0 #c49e00;
+    margin-bottom: 30px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .flag-pr {
+    width: 28px;
+    height: 18px;
+    background:
+      linear-gradient(to bottom, #fff 33.33%, #c8102e 33.33%, #c8102e 66.66%, #002868 66.66%);
+    border-radius: 2px;
+    position: relative;
+  }
+
+  .flag-pr::before {
+    content: '';
+    display: block;
+    position: absolute;
+    left: 2px; top: 0; bottom: 0;
+    width: 8px;
+    background: #fff;
+    clip-path: polygon(0 0, 100% 50%, 0 100%);
+  }
+
+  /* Formulario */
+  form {
+    background: #1d3aa0;
+    padding: 25px 20px;
+    border-radius: 15px;
+    box-shadow: 0 0 18px 4px #fbbd04cc;
+    margin-bottom: 40px;
+  }
+  input[type="text"],
+  input[type="email"],
+  input[type="tel"] {
+    width: 100%;
+    padding: 12px 15px;
+    margin-bottom: 20px;
+    border-radius: 8px;
+    border: none;
+    font-size: 1rem;
+  }
+  input[type="text"]:focus,
+  input[type="email"]:focus,
+  input[type="tel"]:focus {
+    outline: 3px solid #fbbd04;
+  }
+  button {
+    width: 100%;
+    background-color: #fbbd04;
+    color: #1d3aa0;
+    font-weight: 900;
+    font-size: 1.2rem;
+    border: none;
+    padding: 15px;
+    border-radius: 15px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    text-transform: uppercase;
+    box-shadow: 0 0 10px 3px #fbbd04bb;
+  }
+  button:hover:not(:disabled) {
+    background-color: #9e7e00;
+    color: #fff;
+  }
+  button:disabled {
+    background-color: #999;
+    box-shadow: none;
+    cursor: not-allowed;
+  }
+
+  /* Sección caja post show */
+  .post-show {
+    background-color: #1d3aa0;
+    padding: 25px 20px;
+    border-radius: 15px;
+    box-shadow: 0 0 18px 4px #fbbd04cc;
+    color: #fbbd04;
+  }
+  .post-show h3 {
+    margin-top: 0;
+    font-size: 2.5rem;
+    text-shadow: 2px 2px 0 #c49e00;
+  }
+  .post-show p {
+    font-size: 1.5rem;
+    margin-bottom: 25px;
+    text-shadow: 1px 1px 0 #9e7e00;
+  }
+
+  .post-show .box-image {
+    max-width: 360px;
+    margin: 0 auto 25px auto;
+    border-radius: 12px;
+    box-shadow: 0 0 15px 5px #fbbd04cc;
+    width: 100%;
+  }
+
+  /* Responsive */
+  @media (max-width: 500px) {
+    .container {
+      max-width: 95vw;
+      padding: 20px 15px 30px 15px;
+    }
+    .title-sorteo { font-size: 2.8rem; }
+    .title-lenguetazo { font-size: 3rem; -webkit-text-stroke: 2px #38b3c4; }
+    .title-debi { font-size: 1.7rem; }
+    .world-tour { font-size: 1.1rem; }
+    .participa { font-size: 1.4rem; }
+    .post-show h3 { font-size: 2rem; }
+    .post-show p { font-size: 1.2rem; }
+  }
+</style>
+</head>
+<body>
+  <div class="container" role="main">
+    <!-- Sección Sorteo Entradas -->
+    <section aria-labelledby="sorteo-title" style="margin-bottom: 60px;">
+      <h1 id="sorteo-title" class="title-sorteo">SORTEO</h1>
+      <h2 class="title-lenguetazo">LENGÜETAZO</h2>
+      <h3 class="title-debi">DEBÍ TIRAR MAS FOTOS</h3>
+      <span class="world-tour">World Tour</span>
+
+      <div class="images" role="region" aria-label="Imágenes del sorteo">
+        <!-- Solo la imagen de la primera que mandaste para sorteo -->
+        <img src="https://i.imgur.com/YQVWqFL.jpg" alt="Primer imagen oficial del sorteo Lengüetazo" />
+      </div>
+
+      <div class="participa" aria-live="polite">
+        PARTICIPA POR ENTREDAS <span class="flag-pr" title="Bandera de Puerto Rico"></span>
+      </div>
+
+      <form id="sorteo-form" aria-label="Formulario para participar en el sorteo">
+        <input type="text" id="nombre" name="nombre" placeholder="Nombre completo" required autocomplete="name" />
+        <input type="email" id="email" name="email" placeholder="Correo electrónico" required autocomplete="email" />
+        <input type="tel" id="telefono" name="telefono" placeholder="Teléfono" required pattern="[0-9\s+-]{7,15}" title="Solo números y espacios" autocomplete="tel" />
+        <button type="submit">Participar</button>
+      </form>
+
+      <p><strong>Fecha del sorteo:</strong> 10 de febrero</p>
+    </section>
+
+    <!-- Sección Venta Caja Post Show -->
+    <section aria-labelledby="postshow-title" class="post-show">
+
+      <h3 id="postshow-title">Venta Caja Post Show</h3>
+      
+      <!-- Imagen única de la caja: la segunda foto que mandaste -->
+      <img src="https://i.imgur.com/KIRuJOn.jpg" alt="Caja Post Show Lengüetazo" class="box-image" />
+
+      <p>La venta inicia el <strong>17 de febrero</strong>.</p>
+      <button id="buy-box-btn" disabled title="La venta comienza el 17 de febrero">Comprar Caja Post Show</button>
+    </section>
+  </div>
+
+  <script>
+    // Manejo formulario sorteo
+    document.getElementById('sorteo-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const nombre = this.nombre.value.trim();
+      const email = this.email.value.trim();
+      const telefono = this.telefono.value.trim();
+
+      if(!nombre || !email || !telefono) {
+        alert('Por favor completa todos los campos.');
+        return;
+      }
+      alert(`¡Gracias por participar, ${nombre}! El sorteo se realizará el 10 de febrero. Te contactaremos si ganas.`);
+      this.reset();
+    });
+
+    // Habilitar botón venta caja post show solo a partir del 17 de febrero
+    const btnCompra = document.getElementById('buy-box-btn');
+    const hoy = new Date();
+    const inicioVenta = new Date(hoy.getFullYear(), 1, 17); // Febrero = 1 (0 enero)
+
+    if (hoy >= inicioVenta) {
+      btnCompra.disabled = false;
+      btnCompra.title = 'Comprar Caja Post Show';
+      btnCompra.addEventListener('click', () => {
+        alert('Redirigiendo a la página de compra de la caja post show...');
+        // Aquí agregar la URL real de compra:
+        // window.location.href = 'https://tusitio.com/compra-caja-post-show';
+      });
+    }
+  </script>
+</body>
+</html>
